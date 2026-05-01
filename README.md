@@ -1,89 +1,88 @@
-# Pixelated Dancing Cat
+# 🐱 Realistic Cute Cat
 
-A colorful pixelated cat dancing continuously in an endless animation loop!
+A charming, realistic cat that moves naturally with smooth animations and cute behaviors.
 
 ## Features
 
-- **Pixelated Art Style**: Retro pixel art cat with 8x12 grid design
-- **Continuous Animation**: Smooth 4-second dance cycle repeating infinitely
-- **Web-Based**: Runs in any modern web browser
-- **No Dependencies**: Pure HTML5, CSS3, and JavaScript
-- **Responsive Design**: Works on desktop and mobile devices
+- **Realistic Graphics**: Hand-drawn cat using canvas with proper anatomy and proportions
+- **Natural Movement**: The cat exhibits various behaviors:
+  - **Idle**: Relaxed posture with gentle swaying
+  - **Walking**: Smooth gait across the screen
+  - **Sitting**: Curled up position
+  - **Stretching**: Full-body stretch animation
+  - **Grooming**: Self-cleaning behavior with head movements
+  - **Sleeping**: Peaceful rest with breathing animation
 
-## Installation
+- **Cute Details**:
+  - Expressive eyes with realistic blinking
+  - Twitching whiskers
+  - Swaying tail
+  - Pink nose and sweet smile
+  - Fluffy ears with inner ear color
+  - Soft color palette
 
-Simply clone or download this repository. No installation required!
+- **Smooth Animations**: 
+  - Physics-based movement
+  - Weighted behavior selection (idle is more common)
+  - Natural transitions between activities
+  - Timed state changes for variety
 
-## Running
+## How to Run
 
-1. Open `index.html` in your web browser
-2. The pixelated dancing cat will start automatically
-3. Close the browser tab or press the back button to exit
-
-### Local Server (Optional)
-
-For development, you can run a local web server:
+Simply open `index.html` in a modern web browser:
 
 ```bash
-# Python 3
+# Using Python
 python -m http.server 8000
 
-# Python 2
-python -m SimpleHTTPServer 8000
+# Using Node.js (with http-server)
+npx http-server
 
-# Node.js (if you have http-server installed)
-http-server
+# Or just open in your browser
+open index.html
 ```
 
-Then open `http://localhost:8000` in your browser.
-
-## Dance Sequence
-
-The cat performs a 4-second repeating dance cycle:
-
-1. **Standing** (0.5s) - Idle pose
-2. **Head Bob** (0.2s) - Slight head movement
-3. **Jump Right** (0.3s) - Leap to the right
-4. **Jump Left** (0.3s) - Leap to the left
-5. **Wiggle** (0.4s) - Hip wiggle animation (repeating frames)
-6. **Spin** (0.6s) - Body rotation
-7. **Standing** (0.4s) - Return to idle
-8. **Celebrate** (0.3s) - Victory pose
-9. **Standing** (0.5s) - Back to idle
-
-The cycle then repeats infinitely.
-
-## Project Structure
-
-- `index.html` - Entry point, canvas setup, and styling
-- `styles.css` - Page styling and canvas appearance
-- `src/main.js` - Application initialization and game loop
-- `src/catAnimator.js` - Cat sprite frames and animation sequencing
-- `src/pixelArt.js` - Pixel rendering utilities
-- `src/renderer.js` - Canvas display management
+Then navigate to `http://localhost:8000` (or the appropriate port)
 
 ## Technical Details
 
-- **Graphics**: 8x12 pixel grid rendered at 5 pixels per block using Canvas API
-- **Frame Rate**: 60 FPS (via requestAnimationFrame)
-- **Canvas Size**: 800x600 pixels
-- **Color Palette**: Orange, brown, white, and pink
-- **Browser Support**: All modern browsers (Chrome, Firefox, Safari, Edge)
+- **Language**: Pure JavaScript (ES6+)
+- **Graphics**: HTML5 Canvas 2D
+- **Animation**: requestAnimationFrame for smooth 60 FPS
+- **No Dependencies**: Vanilla JavaScript, no libraries needed
 
-## Controls
+## Files
 
-- Just open and watch! The cat dances automatically with no user interaction required.
+- `index.html` - Page structure and styling
+- `cat.js` - Cat class with drawing and animation logic
 
-## Future Enhancements
+## Behavior System
 
-Possible extensions:
-- Multiple dance sequences
-- Different cat colors/themes
-- Sound effects
-- Multiple cats dancing together
-- Configurable animation speed
-- Background animations
+The cat automatically transitions between different behaviors:
 
-## License
+1. **Idle (30%)** - Standing around, occasionally looking around
+2. **Walking (20%)** - Walks to a random position
+3. **Sitting (20%)** - Sits down and relaxes
+4. **Stretching (10%)** - Full body stretch
+5. **Grooming (15%)** - Self-cleaning with head movements
+6. **Sleeping (10%)** - Peaceful nap
 
-Free to use and modify!
+Each behavior has a natural duration, after which the cat transitions to a new activity.
+
+## Customization
+
+You can easily customize the cat by modifying `cat.js`:
+
+- **Colors**: Change the hex values in `drawBody()`, `drawHead()`, etc.
+- **Size**: Modify the `ellipse()` dimensions
+- **Speed**: Adjust `deltaTime` multipliers in the animation code
+- **Behaviors**: Add new states in the `setState()` method
+
+## Browser Support
+
+Works in all modern browsers that support:
+- HTML5 Canvas
+- ES6 JavaScript
+- requestAnimationFrame
+
+Enjoy your cute cat! 😸
