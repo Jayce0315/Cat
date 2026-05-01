@@ -6,28 +6,36 @@ A colorful pixelated cat dancing continuously in an endless animation loop!
 
 - **Pixelated Art Style**: Retro pixel art cat with 8x12 grid design
 - **Continuous Animation**: Smooth 4-second dance cycle repeating infinitely
-- **No Dependencies**: Only requires Pygame
-- **Desktop Application**: Runs on Windows, macOS, and Linux
+- **Web-Based**: Runs in any modern web browser
+- **No Dependencies**: Pure HTML5, CSS3, and JavaScript
+- **Responsive Design**: Works on desktop and mobile devices
 
 ## Installation
 
-1. Clone or download this repository
-2. Install Python 3.8 or higher
-3. Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
+Simply clone or download this repository. No installation required!
 
 ## Running
 
-To start the dancing cat:
+1. Open `index.html` in your web browser
+2. The pixelated dancing cat will start automatically
+3. Close the browser tab or press the back button to exit
+
+### Local Server (Optional)
+
+For development, you can run a local web server:
 
 ```bash
-python main.py
+# Python 3
+python -m http.server 8000
+
+# Python 2
+python -m SimpleHTTPServer 8000
+
+# Node.js (if you have http-server installed)
+http-server
 ```
 
-The application will open a window displaying the pixelated dancing cat. Close the window or press ESC to exit.
+Then open `http://localhost:8000` in your browser.
 
 ## Dance Sequence
 
@@ -47,22 +55,24 @@ The cycle then repeats infinitely.
 
 ## Project Structure
 
-- `main.py` - Application entry point and game loop
-- `src/cat_animator.py` - Cat sprite frames and animation sequencing
-- `src/pixel_art.py` - Pixel rendering utilities
-- `src/renderer.py` - Pygame display management
-- `requirements.txt` - Python dependencies
+- `index.html` - Entry point, canvas setup, and styling
+- `styles.css` - Page styling and canvas appearance
+- `src/main.js` - Application initialization and game loop
+- `src/catAnimator.js` - Cat sprite frames and animation sequencing
+- `src/pixelArt.js` - Pixel rendering utilities
+- `src/renderer.js` - Canvas display management
 
 ## Technical Details
 
-- **Graphics**: 8x12 pixel grid rendered at 5 pixels per block
-- **Frame Rate**: 60 FPS
-- **Window Size**: 800x600 pixels
+- **Graphics**: 8x12 pixel grid rendered at 5 pixels per block using Canvas API
+- **Frame Rate**: 60 FPS (via requestAnimationFrame)
+- **Canvas Size**: 800x600 pixels
 - **Color Palette**: Orange, brown, white, and pink
+- **Browser Support**: All modern browsers (Chrome, Firefox, Safari, Edge)
 
 ## Controls
 
-- **ESC Key** or **Close Window** - Exit the application
+- Just open and watch! The cat dances automatically with no user interaction required.
 
 ## Future Enhancements
 

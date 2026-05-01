@@ -1,11 +1,10 @@
-"""Cat sprite and animation sequencing."""
+/**
+ * Cat sprite frames and animation sequencing
+ * Color indices: 0=transparent, 1=orange, 2=brown, 3=white, 4=pink
+ */
 
-
-class CatSprite:
-    """Stores all animation frame data for the cat."""
-
-    # Color indices: 0=transparent, 1=orange, 2=brown, 3=white, 4=pink
-    STANDING = [
+class CatSprite {
+    static STANDING = [
         [0, 0, 0, 0, 0, 0, 0, 0],
         [0, 0, 1, 1, 1, 1, 0, 0],
         [0, 1, 1, 1, 1, 1, 1, 0],
@@ -18,9 +17,9 @@ class CatSprite:
         [0, 4, 0, 0, 0, 0, 4, 0],
         [0, 4, 4, 0, 0, 4, 4, 0],
         [0, 0, 0, 0, 0, 0, 0, 0],
-    ]
+    ];
 
-    STANDING_BOB = [
+    static STANDING_BOB = [
         [0, 0, 0, 0, 0, 0, 0, 0],
         [0, 0, 1, 1, 1, 1, 0, 0],
         [0, 1, 1, 1, 1, 1, 1, 0],
@@ -33,9 +32,9 @@ class CatSprite:
         [0, 4, 0, 0, 0, 0, 4, 0],
         [0, 4, 4, 0, 0, 4, 4, 0],
         [0, 0, 0, 0, 0, 0, 0, 0],
-    ]
+    ];
 
-    JUMP_RIGHT = [
+    static JUMP_RIGHT = [
         [0, 0, 0, 0, 0, 0, 0, 0],
         [0, 0, 1, 1, 1, 1, 0, 0],
         [0, 1, 1, 1, 1, 1, 1, 0],
@@ -48,9 +47,9 @@ class CatSprite:
         [0, 0, 0, 0, 4, 4, 4, 0],
         [0, 0, 0, 0, 4, 4, 4, 0],
         [0, 0, 0, 0, 0, 0, 0, 0],
-    ]
+    ];
 
-    JUMP_LEFT = [
+    static JUMP_LEFT = [
         [0, 0, 0, 0, 0, 0, 0, 0],
         [0, 0, 1, 1, 1, 1, 0, 0],
         [0, 1, 1, 1, 1, 1, 1, 0],
@@ -63,9 +62,9 @@ class CatSprite:
         [0, 4, 4, 4, 0, 0, 0, 0],
         [0, 4, 4, 4, 0, 0, 0, 0],
         [0, 0, 0, 0, 0, 0, 0, 0],
-    ]
+    ];
 
-    WIGGLE_1 = [
+    static WIGGLE_1 = [
         [0, 0, 0, 0, 0, 0, 0, 0],
         [0, 0, 1, 1, 1, 1, 0, 0],
         [0, 1, 1, 1, 1, 1, 1, 0],
@@ -78,9 +77,9 @@ class CatSprite:
         [0, 4, 0, 0, 0, 0, 4, 0],
         [0, 4, 4, 0, 0, 4, 4, 0],
         [0, 0, 0, 0, 0, 0, 0, 0],
-    ]
+    ];
 
-    WIGGLE_2 = [
+    static WIGGLE_2 = [
         [0, 0, 0, 0, 0, 0, 0, 0],
         [0, 0, 1, 1, 1, 1, 0, 0],
         [0, 1, 1, 1, 1, 1, 1, 0],
@@ -93,9 +92,9 @@ class CatSprite:
         [0, 4, 0, 0, 0, 0, 4, 0],
         [0, 4, 4, 0, 0, 4, 4, 0],
         [0, 0, 0, 0, 0, 0, 0, 0],
-    ]
+    ];
 
-    SPIN_1 = [
+    static SPIN_1 = [
         [0, 0, 0, 0, 0, 0, 0, 0],
         [0, 0, 0, 1, 1, 0, 0, 0],
         [0, 0, 1, 1, 1, 1, 0, 0],
@@ -108,9 +107,9 @@ class CatSprite:
         [0, 4, 0, 0, 0, 0, 4, 0],
         [0, 4, 4, 0, 0, 4, 4, 0],
         [0, 0, 0, 0, 0, 0, 0, 0],
-    ]
+    ];
 
-    SPIN_2 = [
+    static SPIN_2 = [
         [0, 0, 0, 0, 0, 0, 0, 0],
         [0, 0, 1, 1, 1, 1, 0, 0],
         [0, 1, 1, 1, 1, 1, 1, 0],
@@ -123,9 +122,9 @@ class CatSprite:
         [0, 4, 4, 0, 0, 4, 4, 0],
         [0, 4, 0, 0, 0, 0, 4, 0],
         [0, 0, 0, 0, 0, 0, 0, 0],
-    ]
+    ];
 
-    CELEBRATE = [
+    static CELEBRATE = [
         [0, 0, 0, 0, 0, 0, 0, 0],
         [0, 0, 1, 1, 1, 1, 0, 0],
         [0, 1, 1, 1, 1, 1, 1, 0],
@@ -138,48 +137,42 @@ class CatSprite:
         [0, 4, 0, 0, 0, 0, 4, 0],
         [0, 4, 4, 0, 0, 4, 4, 0],
         [0, 0, 0, 0, 0, 0, 0, 0],
-    ]
+    ];
+}
 
+class CatAnimator {
+    constructor() {
+        this.currentFrame = CatSprite.STANDING;
+        this.animationCycleMs = 4000;
+        this.animationSequence = [
+            { startTime: 0, duration: 500, frame: CatSprite.STANDING },
+            { startTime: 500, duration: 200, frame: CatSprite.STANDING_BOB },
+            { startTime: 700, duration: 300, frame: CatSprite.JUMP_RIGHT },
+            { startTime: 1000, duration: 300, frame: CatSprite.JUMP_LEFT },
+            { startTime: 1300, duration: 200, frame: CatSprite.WIGGLE_1 },
+            { startTime: 1500, duration: 200, frame: CatSprite.WIGGLE_2 },
+            { startTime: 1700, duration: 200, frame: CatSprite.WIGGLE_1 },
+            { startTime: 1900, duration: 300, frame: CatSprite.SPIN_1 },
+            { startTime: 2200, duration: 300, frame: CatSprite.SPIN_2 },
+            { startTime: 2500, duration: 300, frame: CatSprite.SPIN_1 },
+            { startTime: 2800, duration: 400, frame: CatSprite.STANDING },
+            { startTime: 3200, duration: 300, frame: CatSprite.CELEBRATE },
+            { startTime: 3500, duration: 500, frame: CatSprite.STANDING },
+        ];
+    }
 
-class CatAnimator:
-    """Manages cat animation state and sequencing."""
+    update(elapsedMs) {
+        const cyclePosition = elapsedMs % this.animationCycleMs;
 
-    def __init__(self):
-        """Initialize the animator with a 4-second animation cycle."""
-        self.current_frame = CatSprite.STANDING
-        self.animation_cycle_ms = 4000
-        self.animation_sequence = [
-            (0, 500, CatSprite.STANDING),
-            (500, 200, CatSprite.STANDING_BOB),
-            (700, 300, CatSprite.JUMP_RIGHT),
-            (1000, 300, CatSprite.JUMP_LEFT),
-            (1300, 200, CatSprite.WIGGLE_1),
-            (1500, 200, CatSprite.WIGGLE_2),
-            (1700, 200, CatSprite.WIGGLE_1),
-            (1900, 300, CatSprite.SPIN_1),
-            (2200, 300, CatSprite.SPIN_2),
-            (2500, 300, CatSprite.SPIN_1),
-            (2800, 400, CatSprite.STANDING),
-            (3200, 300, CatSprite.CELEBRATE),
-            (3500, 500, CatSprite.STANDING),
-        ]
+        for (const sequence of this.animationSequence) {
+            if (cyclePosition >= sequence.startTime && cyclePosition < sequence.startTime + sequence.duration) {
+                this.currentFrame = sequence.frame;
+                break;
+            }
+        }
+    }
 
-    def update(self, elapsed_ms):
-        """
-        Update the animator with elapsed time and set current frame.
-
-        Args:
-            elapsed_ms: Elapsed time in milliseconds since animation start.
-        """
-        # Get position within current animation cycle
-        cycle_position = elapsed_ms % self.animation_cycle_ms
-
-        # Find the current frame based on animation sequence
-        for start_time, duration, frame in self.animation_sequence:
-            if start_time <= cycle_position < start_time + duration:
-                self.current_frame = frame
-                break
-
-    def get_current_frame(self):
-        """Return the current animation frame as a 2D list."""
-        return self.current_frame
+    getCurrentFrame() {
+        return this.currentFrame;
+    }
+}
