@@ -3,27 +3,29 @@
  */
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Enhanced color palette with vibrant, detailed colors for high-quality graphics
+    // 3D-enhanced color palette with advanced shading and depth
     const colorPalette = {
         0: 'transparent',
-        1: '#ff9d42',      // Main orange
-        2: '#d97a34',      // Dark orange for depth
-        3: '#ffc86f',      // Light orange for highlights
-        4: '#ffffff',      // White (eyes)
-        5: '#3d2817',      // Dark brown (pupils)
-        6: '#ff6b9d',      // Pink (nose/mouth)
-        7: '#ffb8a3',      // Light peach (belly)
+        1: '#ffd699',      // Light orange (highlights)
+        2: '#ff9d42',      // Main orange body
+        3: '#d97a34',      // Dark orange (shadows/depth)
+        4: '#8b4513',      // Shadow dark
+        5: '#ffffff',      // White (eye highlights)
+        6: '#2d1810',      // Dark brown (pupils)
+        7: '#ff6b9d',      // Pink (nose/mouth)
+        8: '#ffb8a3',      // Light peach (belly)
+        9: '#ffa070',      // Tan (paws)
     };
 
-    // Initialize renderer with larger canvas for better quality
-    const renderer = new GameRenderer('gameCanvas', 1000, 700);
+    // Initialize renderer with optimized canvas size for 3D effect
+    const renderer = new GameRenderer('gameCanvas', 1100, 750);
     const pixelArtRenderer = new PixelArtRenderer(colorPalette);
     const catAnimator = new CatAnimator();
 
-    // Animation settings - optimized for high-quality 16x20 grid rendering
-    const blockSize = 3.5;
-    const catX = (renderer.width - 16 * blockSize) / 2;  // Center horizontally
-    const catY = (renderer.height - 20 * blockSize) / 2; // Center vertically
+    // Animation settings - optimized for 3D 20x24 grid
+    const blockSize = 3.2;
+    const catX = (renderer.width - 20 * blockSize) / 2;  // Center horizontally
+    const catY = (renderer.height - 24 * blockSize) / 2; // Center vertically
 
     let startTime = Date.now();
 
